@@ -1,6 +1,7 @@
 import menu_regulator
 import menu_operator
 import menu_penyelia
+import pengunjung
 import os
 
 akun = "akun.txt" 
@@ -17,16 +18,33 @@ def cek_login(usn, pw):
                     return role
     return None
 
-print("=== Login ===")
-usn = input("Masukan username: ")
-pw = input("Masukan Password: ")
-role = cek_login(usn, pw)
+def login():
+    print("=== Login ===")
+    usn = input("Masukan username: ")
+    pw = input("Masukan Password: ")
+    role = cek_login(usn, pw)
 
-if role == "regulator":
-    menu_regulator.menu()
-elif role == "operator":
-    menu_operator.menu()
-elif role == "penyelia":
-    menu_penyelia.menu()
-else:
-    print("Maaf terdapat kesalahan")
+    if role == "regulator":
+        menu_regulator.menu()
+    elif role == "operator":
+        menu_operator.menu()
+    elif role == "penyelia":
+        menu_penyelia.menu()
+    else:
+        print("Maaf terdapat kesalahan")
+
+while True:
+    print("\n=== SISTEM KANGPARKIR ===")
+    print("1. Pengunjung")
+    print("2. Login Staf")
+    print("0. Keluar")
+    pilih = input("Pilih: ")
+    if pilih == "1":
+        pengunjung.menu()
+    elif pilih == "2":
+        login()
+    elif pilih == "0":
+        print("Byee!")
+        break
+    else:
+        print("Pilihan tidak valid.")
