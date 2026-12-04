@@ -1,17 +1,18 @@
-# import pengguna
-# import area
-
+import pengguna
+import area
 
 def menu():
-        print("\n1. Buat data pengguna baru")
-        print("2. Buat area parkir")
-        print("3. Logout")
+    while True:
+        print("\n== REGULATOR ==")
+        print("1. Lihat data pengguna")
+        print("2. Lihat area parkir")
+        print("0. Logout")
         pilih = input("Masukan angka yang di pilih: ")
-        # if pilih == "1":
-        #     pengguna.buat()
-        # elif pilih == "2":
-        #     area.buat()
-        # elif pilih == "3":
-        #     break
-        # else:
-        #     print("Pilihan tidak valid.")
+        if pilih == "1":
+            pengguna.menu()
+        elif pilih == "2":
+            area.menu()
+        elif pilih == "0":
+            break
+        else:
+            print("Pilihan tidak valid.")

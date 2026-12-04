@@ -33,16 +33,18 @@ def login():
     else:
         print("Maaf terdapat kesalahan")
 
-print("\n=== SISTEM KANGPARKIR ===")
-print("1. Pengunjung")
-print("2. Login Staf")
-print("0. Keluar")
-pilih = input("Pilih: ")
-if pilih == "1":
-    pengunjung.menu()
-elif pilih == "2":
-    login()
-elif pilih == "0":
-    print("Byee!")
-else:
-    print("Pilihan tidak valid.")
+while True:
+    print("\n=== SISTEM KANGPARKIR ===")
+    print("1. Pengunjung")
+    print("2. Login Staf")
+    print("0. Keluar")
+    pilih = input("Pilih: ")
+    if pilih == "1":
+        pengunjung.menu()
+    elif pilih == "2":
+        login()
+    elif pilih == "0":
+        print("Byee!")
+        break
+    else:
+        print("Pilihan tidak valid.")
