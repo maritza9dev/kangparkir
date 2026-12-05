@@ -67,7 +67,7 @@ def pilih_data(data, aksi):
 
 def edit():
     data = baca()
-    i = pilih_data(data, "diedit")
+    i = pilih_data(data, "edit")
     if i is None:
         return
     usn, pw, role = data[i]
@@ -94,7 +94,7 @@ def edit():
 
 def hapus():
     data = baca()
-    i = pilih_data(data, "dihapus")
+    i = pilih_data(data, "hapus")
     if i is None:
         return
     yakin = input(f"Hapus '{data[i][0]}'? (y/n): ").strip().lower()
