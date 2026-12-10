@@ -1,5 +1,6 @@
 import os
-import slot
+import menu.slot as slot
+import konfigurasi
 
 def lihat():
     print("\n=== Data Area Parkir ===")

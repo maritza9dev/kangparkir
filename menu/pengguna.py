@@ -1,13 +1,14 @@
 import os
+from konfigurasi import FILE_AKUN
 
 def lihat():
     print("\n=== Data Pengguna ===")
     ada = False
-    if os.path.exists("akun.txt"):
+    if os.path.exists(FILE_AKUN):
         print(f"{'No':<4}{'Username':<14}{'Password':<14}{'Role'}")
         print("-" * 40)
         no = 1
-        with open("akun.txt") as f:
+        with open(FILE_AKUN) as f:
             for baris in f:
                 usn, pw, role = baris.strip().split(",")
                 print(f"{no:<4}{usn:<14}{pw:<14}{role}")
@@ -22,8 +23,8 @@ def buat():
     role = input("Role (operator/penyelia): ").strip().lower()
 
     sudah_ada = usn == "admin"
-    if os.path.exists("akun.txt"):
-        with open("akun.txt") as f:
+    if os.path.exists(FILE_AKUN):
+        with open(FILE_AKUN) as f:
             for baris in f:
                 if baris.split(",")[0] == usn:
                     sudah_ada = True
@@ -36,22 +37,22 @@ def buat():
         print("Role tidak valid.")
     else:
         awalan = ""
-        if os.path.exists("akun.txt") and os.path.getsize("akun.txt") > 0:
-            with open("akun.txt") as f:
+        if os.path.exists(FILE_AKUN) and os.path.getsize(FILE_AKUN) > 0:
+            with open(FILE_AKUN) as f:
                 if not f.read().endswith("\n"):
                     awalan = "\n"
-        with open("akun.txt", "a") as f:
+        with open(FILE_AKUN, "a") as f:
             f.write(f"{awalan}{usn},{pw},{role}\n")
         print(f"Akun {role} '{usn}' dibuat.")
 
 def baca():
-    if not os.path.exists("akun.txt"):
+    if not os.path.exists(FILE_AKUN):
         return []
-    with open("akun.txt") as f:
+    with open(FILE_AKUN) as f:
         return [baris.strip().split(",") for baris in f if baris.strip()]
 
 def tulis(data):
-    with open("akun.txt", "w") as f:
+    with open(FILE_AKUN, "w") as f:
         for usn, pw, role in data:
             f.write(f"{usn},{pw},{role}\n")
 

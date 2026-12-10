@@ -1,5 +1,5 @@
-import pengguna
-import area
+import menu.pengguna as pengguna
+import menu.area as area
 
 def menu():
     while True:
