@@ -1,0 +1,2 @@
+B,motor,200
+A,motor,100

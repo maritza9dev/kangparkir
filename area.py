@@ -44,8 +44,13 @@ def buat():
 def baca():
     if not os.path.exists("area.txt"):
         return []
+    data = []
     with open("area.txt") as f:
-        return [baris.strip().split(",") for baris in f if baris.strip()]
+        for baris in f:
+            bagian = baris.strip().split(",")
+            if len(bagian) == 3 and bagian[2].isdigit():
+                data.append([bagian[0], bagian[1], int(bagian[2])])
+    return data
 
 def tulis(data):
     with open("area.txt", "w") as f:
