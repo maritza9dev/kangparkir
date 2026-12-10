@@ -43,6 +43,7 @@ def kendaraan_keluar():
 
 
 def menu():
+    while True:
         print("\n== PENGUNJUNG ==")
         print("1. Kendaraan masuk")
         print("2. Kendaraan keluar")
