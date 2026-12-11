@@ -7,14 +7,14 @@ def baca():
         with open(FILE_TARIF_DENDA) as f:
             for baris in f:
                 b = baris.strip().split(",")
-                if len(b) == 3 and b[0] in ("mobil", "motor") and b[1].isdigit() and b[2].isdigit():
-                    data[b[0]] = [int(b[1]), int(b[2])]
+                if len(b) == 4 and b[0] in ("mobil", "motor") and b[1].isdigit() and b[2].isdigit() and b[3].isdigit():
+                    data[b[0]] = [int(b[1]), int(b[2]),  int(b[3])]
     return data
 
 def tulis(data):
     with open(FILE_TARIF_DENDA, "w") as f:
-        for jenis, (tarif, denda) in data.items():
-            f.write(f"{jenis},{tarif},{denda}\n")
+        for jenis, (tarif, batas, denda) in data.items():
+            f.write(f"{jenis},{tarif},{batas},{denda}\n")
 
 def ambil(jenis):
     return baca().get(jenis)
@@ -25,12 +25,12 @@ def rp(angka):
 def lihat():
     print("\n=== Tarif dan Denda ===")
     data = baca()
-    print(f"{'Jenis':<8}{'Tarif/jam':<14}{'Denda'}")
+    print(f"{'Jenis':<8}{'Tarif':<14}{'Batas':<10}{'Denda'}")
     print("-" * 46)
     for jenis in ("mobil", "motor"):
         if jenis in data:
-            tarif, denda = data[jenis]
-            print(f"{jenis.capitalize():<8}{rp(tarif):<14}{rp(denda)}")
+            tarif, batas, denda = data[jenis]
+            print(f"{jenis.capitalize():<8}{rp(tarif):<14}{str(batas) + ' jam':<10}{rp(denda)}")
         else:
             print(f"{jenis.capitalize():<8}belum diatur")
 
@@ -42,30 +42,32 @@ def minta_angka(pesan, lama):
         return int(teks)
     return None
 
-def simpan(jenis, tarif, denda):
-    if None in (tarif, denda):
+def simpan(jenis, tarif, batas, denda):
+    if None in (tarif, batas, denda):
         print("Semua isian harus berupa angka.")
-    elif tarif < 1 or denda < 1:
-        print("Tarif dan denda minimal 1.")
+    elif tarif < 1 or batas < 1 or denda < 1:
+        print("Tarif, batas dan denda minimal 1.")
     else:
         data = baca()
-        data[jenis] = [tarif, denda]
+        data[jenis] = [tarif, batas, denda]
         tulis(data)
         print(f"Tarif dan denda {jenis.capitalize()} tersimpan.")
 
 def tambah(jenis):
     print(f"\nTambah tarif dan denda {jenis.capitalize()}")
-    tarif = minta_angka("Tarif per jam (Rp): ", None)
-    denda = minta_angka("Denda (Rp): ", None)
-    simpan(jenis, tarif, denda)
+    tarif = minta_angka("Tarif : ", None)
+    batas = minta_angka("batas (per jam): ", None)
+    denda = minta_angka("Denda : ", None)
+    simpan(jenis, tarif, batas, denda)
 
 def edit(jenis):
     lama = baca()[jenis]
     print(f"\nEdit tarif dan denda {jenis.capitalize()}")
     print("Kosongkan jika tidak ingin diubah.")
-    tarif = minta_angka(f"Tarif per jam (Rp) [{lama[0]}]: ", lama[0])
-    denda = minta_angka(f"Denda (Rp) [{lama[1]}]: ", lama[1])
-    simpan(jenis, tarif, denda)
+    tarif = minta_angka(f"Tarif [{lama[0]}]: ", lama[0])
+    batas = minta_angka(f"Batas (per jam)[{lama[1]}]: ", lama[1])
+    denda = minta_angka(f"Denda [{lama[2]}]: ", lama[2])
+    simpan(jenis, tarif, batas, denda)
 
 def kelola(jenis):
     if jenis in baca():
