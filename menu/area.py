@@ -1,15 +1,15 @@
 import os
 import menu.slot as slot
-import konfigurasi
+from konfigurasi import FILE_AREA
 
 def lihat():
     print("\n=== Data Area Parkir ===")
     ada = False
-    if os.path.exists("FILE_AREA"):
+    if os.path.exists(FILE_AREA):
         print(f"{'No':<4}{'Kode Area':<12}{'Jenis Area':<14}{'Kapasitas'}")
         print("-" * 42)
         no = 1
-        with open("FILE_AREA") as f:
+        with open(FILE_AREA) as f:
             for baris in f:
                 kode, jenis, kapasitas = baris.strip().split(",")
                 print(f"{no:<4}{kode:<12}{jenis:<14}{kapasitas}")
@@ -43,10 +43,10 @@ def buat():
         print(f"Area '{kode}' dibuat.")  
 
 def baca():
-    if not os.path.exists("FILE_AREA"):
+    if not os.path.exists(FILE_AREA):
         return []
     data = []
-    with open("FILE_AREA") as f:
+    with open(FILE_AREA) as f:
         for baris in f:
             bagian = baris.strip().split(",")
             if len(bagian) == 3 and bagian[2].isdigit():
@@ -54,7 +54,7 @@ def baca():
     return data
 
 def tulis(data):
-    with open("FILE_AREA", "w") as f:
+    with open(FILE_AREA, "w") as f:
         for kode, jenis, kapasitas in data:
             f.write(f"{kode},{jenis},{kapasitas}\n")
 
