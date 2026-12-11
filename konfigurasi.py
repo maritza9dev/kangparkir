@@ -1,4 +1,7 @@
-FILE_AKUN = "data/akun.txt"
-FILE_AREA = "data/area.txt"
-FILE_SLOT = "data/slot.txt"
-FILE_TARIF_DENDA = "data/tarif_denda.txt"
+import os
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+FILE_AKUN = os.path.join(BASE, "data", "akun.txt")
+FILE_AREA = os.path.join(BASE, "data", "area.txt")
+FILE_SLOT = os.path.join(BASE, "data", "slot.txt")
+FILE_TARIF_DENDA = os.path.join(BASE, "data", "tarif_denda.txt")
