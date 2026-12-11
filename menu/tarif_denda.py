@@ -1,9 +1,10 @@
 import os
+from konfigurasi import FILE_TARIF_DENDA
 
 def baca():
     data = {}
-    if os.path.exists("tarif_denda.txt"):
-        with open("tarif_denda.txt") as f:
+    if os.path.exists(FILE_TARIF_DENDA):
+        with open(FILE_TARIF_DENDA) as f:
             for baris in f:
                 b = baris.strip().split(",")
                 if len(b) == 3 and b[0] in ("mobil", "motor") and b[1].isdigit() and b[2].isdigit():
@@ -11,7 +12,7 @@ def baca():
     return data
 
 def tulis(data):
-    with open("tarif_denda.txt", "w") as f:
+    with open(FILE_TARIF_DENDA, "w") as f:
         for jenis, (tarif, denda) in data.items():
             f.write(f"{jenis},{tarif},{denda}\n")
 

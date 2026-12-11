@@ -1,11 +1,11 @@
-file = "slot.txt" 
 import os
+from konfigurasi import FILE_SLOT
 
 def baca():
-    if not os.path.exists(file):
+    if not os.path.exists(FILE_SLOT):
         return []
     data = []
-    with open(file) as f:
+    with open(FILE_SLOT) as f:
         for baris in f:
             bagian = baris.strip().split(",", 3)  
             if len(bagian) == 4:
@@ -14,7 +14,7 @@ def baca():
     return data
 
 def tulis(data):
-    with open(file, "w") as f:
+    with open(FILE_SLOT, "w") as f:
         for kode_area, kode, kosong, desk in data:
             f.write(f"{kode_area},{kode},{kosong},{desk}\n")
 

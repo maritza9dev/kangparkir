@@ -1,17 +1,17 @@
-import menu_regulator
-import menu_operator
-import menu_penyelia
-import pengunjung
+import menu.menu_regulator as menu_regulator
+import menu.menu_operator as menu_operator
+import menu.menu_penyelia as menu_penyelia
+import menu.pengunjung as pengunjung
 import os
+from konfigurasi import FILE_AKUN
 
-akun = "akun.txt" 
 regulator = ("admin", "admin123")  
 
 def cek_login(usn, pw):
     if (usn, pw) == regulator:
         return "regulator"
-    if os.path.exists(akun):
-        with open(akun) as f:
+    if os.path.exists(FILE_AKUN):
+        with open(FILE_AKUN) as f:
             for baris in f:
                 u, p, role = baris.strip().split(",")
                 if u == usn and p == pw:

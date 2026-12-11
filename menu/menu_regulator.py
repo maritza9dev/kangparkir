@@ -1,6 +1,6 @@
-import pengguna
-import area
-import tarif_denda
+import menu.pengguna as pengguna
+import menu.area as area
+import menu.tarif_denda as tarif_denda
 
 def menu():
     while True:
