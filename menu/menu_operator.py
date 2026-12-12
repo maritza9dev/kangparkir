@@ -1,7 +1,7 @@
-import deteksiKendaraan as deken
-import rekapKendaraan as reken
-import rekapTransaksi as retra
-import pembayaran #ini msh blm karena aku bingung sama kodingannya
+import menu.deteksiKendaraan as deken
+import menu.rekapKendaraan as reken
+import menu.rekapTransaksi as retra
+# import pembayaran #ini msh blm karena aku bingung sama kodingannya
 
 def menu():
     while True:
@@ -18,8 +18,8 @@ def menu():
             reken.menu()
         elif pilih == "3":
             retra.menu()
-        elif pilih == "4":
-            pembayaran.menu()
+        # elif pilih == "4":
+            # pembayaran.menu()
         elif pilih == "0":
             break
         else:
