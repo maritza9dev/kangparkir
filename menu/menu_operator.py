@@ -1,7 +1,7 @@
 import deteksiKendaraan as deken
 import rekapKendaraan as reken
 import rekapTransaksi as retra
-import pembayaran
+import pembayaran #ini msh blm karena aku bingung sama kodingannya
 
 def menu():
     while True:

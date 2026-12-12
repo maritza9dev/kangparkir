@@ -1,9 +1,7 @@
 import os
 import pandas as pd
 from datetime import datetime
-from konfigurasi import BASE
-
-dbPlat = os.path.join(BASE, "data", "dummyPlat_kendaraan.csv")
+from konfigurasi import FILE_PLAT_KENDARAAN
 
 
 def tampilForm(plat, jenis, waktu):
@@ -34,8 +32,8 @@ def otomatis():
     while True:
         if gagalBaca < 3:
             print("\nMendeteksi plat")
-            data = pd.read_csv(dbPlat)
-            kendaraan = data.sample(1).iloc[0]  # ambil 1 baris acak
+            data = pd.read_csv(FILE_PLAT_KENDARAAN)
+            kendaraan = data.sample(1).iloc[0] 
             tampilForm(kendaraan["plat"], kendaraan["jenis"], kendaraan["waktu_masuk"])
             gagalBaca += 1
             lanjut = input("\nEnter = kendaraan berikutnya, 0 = Berhenti: ")
@@ -48,7 +46,7 @@ def otomatis():
             break
 
 def manual():
-    data = pd.read_csv(dbPlat)
+    data = pd.read_csv(FILE_PLAT_KENDARAAN)
     plat = input("Silahkan masukan plat nomor: ").upper()
     jenis = input("Jenis kendaraan (Motor/Mobil): ").capitalize()
 
@@ -64,7 +62,7 @@ def manual():
         simpan = input("Simpan? (y/n): ")
         if simpan == "y":
             baru = pd.DataFrame([{"plat": plat, "jenis": jenis, "waktu_masuk": waktu}])
-            baru.to_csv(dbPlat, mode="a", header=False, index=False)
+            baru.to_csv(FILE_PLAT_KENDARAAN, mode="a", header=False, index=False)
             print("Data berhasil ditambahkan ke CSV!")
         else:
             print("Data tidak disimpan.")
