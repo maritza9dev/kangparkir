@@ -1,2 +1,3 @@
+admin,admin123,regulator
 op,op123,operator
 koor,koor123,penyelia
