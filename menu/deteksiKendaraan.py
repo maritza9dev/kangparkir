@@ -1,8 +1,9 @@
-import random
+import os
 import pandas as pd
 from datetime import datetime
+from konfigurasi import BASE
 
-dbPlat = "dummyPlat_kendaraan.csv"
+dbPlat = os.path.join(BASE, "data", "dummyPlat_kendaraan.csv")
 
 
 def tampilForm(plat, jenis, waktu):
@@ -16,7 +17,7 @@ def deteksi_awal():
         print("\n Deteksi Kendaraan")
         print("1. Otomatis")
         print("2. Manual")
-        print("3. Log Out")
+        print("3. Kembali")
         pilih = input("Masukan metode mana yang ingin digunakan: ")
 
         if pilih == "1":
@@ -24,7 +25,6 @@ def deteksi_awal():
         elif pilih == "2":
             manual()
         elif pilih == "3":
-            print("Sampai jumpa!")
             break
         else:
             print("Input tidak valid")
@@ -46,3 +46,25 @@ def otomatis():
             print("Mengarahkan admin untuk input manual")
             manual()
             break
+
+def manual():
+    data = pd.read_csv(dbPlat)
+    plat = input("Silahkan masukan plat nomor: ").upper()
+    jenis = input("Jenis kendaraan (Motor/Mobil): ").capitalize()
+
+    if plat == "":
+        print("Plat tidak boleh kosong")
+    elif jenis != "Motor" and jenis != "Mobil":
+        print("Jenis tidak valid")
+    elif plat in data["plat"].values:
+        print("Plat sudah ada di data")
+    else:
+        waktu = datetime.now().strftime("%d/%m/%Y %H:%M")
+        tampilForm(plat, jenis, waktu)
+        simpan = input("Simpan? (y/n): ")
+        if simpan == "y":
+            baru = pd.DataFrame([{"plat": plat, "jenis": jenis, "waktu_masuk": waktu}])
+            baru.to_csv(dbPlat, mode="a", header=False, index=False)
+            print("Data berhasil ditambahkan ke CSV!")
+        else:
+            print("Data tidak disimpan.")
