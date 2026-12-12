@@ -20,20 +20,21 @@ def lihat():
 def buat():
     usn = input("Username baru: ").strip()
     pw = input("Password: ")
-    role = input("Role (operator/penyelia): ").strip().lower()
+    role = input("Role (regulator/operator/penyelia): ").strip().lower()
 
-    sudah_ada = usn == "admin"
     if os.path.exists(FILE_AKUN):
         with open(FILE_AKUN) as f:
             for baris in f:
                 if baris.split(",")[0] == usn:
                     sudah_ada = True
+                else:
+                    sudah_ada = False
 
     if usn == "" or pw == "" or "," in usn or "," in pw:
         print("Username/password tidak valid.")
     elif sudah_ada:
         print("Username sudah dipakai.")
-    elif role not in ("operator", "penyelia"):
+    elif role not in ("regulator", "operator", "penyelia"):
         print("Role tidak valid.")
     else:
         awalan = ""
@@ -66,6 +67,18 @@ def pilih_data(data, aksi):
         return None
     return int(no) - 1
 
+def larang_modifikasi(pengguna):
+    data = baca()
+    if pengguna[2] == "regulator":
+        jumlah_regulator = 0
+        for baris in data:
+            if len(baris) >= 3 and baris[2] == "regulator":
+                jumlah_regulator += 1
+        if jumlah_regulator <= 1:
+            return True
+        else:
+            return False
+
 def edit():
     data = baca()
     i = pilih_data(data, "edit")
@@ -77,17 +90,20 @@ def edit():
     pw_baru = input("Password [tetap]: ") or pw
     role_baru = input(f"Role [{role}]: ").strip().lower() or role
 
-    kembar = usn_baru == "admin"
     for k in range(len(data)):
         if k != i and data[k][0] == usn_baru:
             kembar = True
+        else:
+            kembar = False
 
     if "," in usn_baru or "," in pw_baru:
         print("Username/password tidak boleh mengandung koma.")
     elif kembar:
         print("Username sudah dipakai.")
-    elif role_baru not in ("operator", "penyelia"):
+    elif role_baru not in ("regulator", "operator", "penyelia"):
         print("Role tidak valid.")
+    elif role_baru != "regulator" and larang_modifikasi(data[i]):
+        print(f"Pengguna {data[i][0]} adalah regulator satu-satunya. Jika Anda mengganti role pengguna ini maka Anda tidak bisa login kembali sebagai regulator.")
     else:
         data[i] = [usn_baru, pw_baru, role_baru]
         tulis(data)
@@ -98,6 +114,11 @@ def hapus():
     i = pilih_data(data, "hapus")
     if i is None:
         return
+
+    if larang_modifikasi(data[i]):
+        print(f"Pengguna {data[i][0]} adalah regulator satu-satunya. Jika Anda menghapus pengguna ini maka Anda tidak bisa login kembali sebagai regulator.")
+        return
+    
     yakin = input(f"Hapus '{data[i][0]}'? (y/n): ").strip().lower()
     if yakin == "y":
         data.pop(i)
