@@ -22,13 +22,13 @@ def buat():
     pw = input("Password: ")
     role = input("Role (regulator/operator/penyelia): ").strip().lower()
 
+    sudah_ada = False
     if os.path.exists(FILE_AKUN):
         with open(FILE_AKUN) as f:
             for baris in f:
                 if baris.split(",")[0] == usn:
                     sudah_ada = True
-                else:
-                    sudah_ada = False
+                    break
 
     if usn == "" or pw == "" or "," in usn or "," in pw:
         print("Username/password tidak valid.")
@@ -69,15 +69,11 @@ def pilih_data(data, aksi):
 
 def larang_modifikasi(pengguna):
     data = baca()
-    if pengguna[2] == "regulator":
-        jumlah_regulator = 0
-        for baris in data:
-            if len(baris) >= 3 and baris[2] == "regulator":
-                jumlah_regulator += 1
-        if jumlah_regulator <= 1:
-            return True
-        else:
-            return False
+    jumlah_regulator = 0
+    for baris in data:
+        if baris[2] == "regulator":
+            jumlah_regulator += 1
+    return pengguna[2] == "regulator" and jumlah_regulator <= 1 # akan menghasilkan boolean
 
 def edit():
     data = baca()
@@ -90,11 +86,11 @@ def edit():
     pw_baru = input("Password [tetap]: ") or pw
     role_baru = input(f"Role [{role}]: ").strip().lower() or role
 
+    kembar = False
     for k in range(len(data)):
         if k != i and data[k][0] == usn_baru:
             kembar = True
-        else:
-            kembar = False
+            break
 
     if "," in usn_baru or "," in pw_baru:
         print("Username/password tidak boleh mengandung koma.")
