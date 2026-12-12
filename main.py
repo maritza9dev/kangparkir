@@ -5,11 +5,7 @@ import menu.pengunjung as pengunjung
 import os
 from konfigurasi import FILE_AKUN
 
-regulator = ("admin", "admin123")  
-
 def cek_login(usn, pw):
-    if (usn, pw) == regulator:
-        return "regulator"
     if os.path.exists(FILE_AKUN):
         with open(FILE_AKUN) as f:
             for baris in f:
