@@ -50,7 +50,7 @@ def generasi_plat():
     nomor = ''.join(str(random.randrange(1000,6999,1)))
     belakang = ''.join(random.choices(string.ascii_uppercase, k = 3))
     plat = f"{wilayah} {nomor} {belakang}"
-    jenis = ''.join(random.choices(["Mobil", "Motor"]))
+    jenis = ''.join(random.choices(["mobil", "motor"]))
     waktu = datetime.now().strftime("%Y/%m/%d %H:%M")
 
     return {"plat": plat, "jenis": jenis, "waktu_masuk": waktu, "token": generasi_token()}
@@ -82,9 +82,8 @@ def otomatis():
             break
 
 def manual():
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
     plat = input("Silahkan masukan plat nomor: ").upper()
-    jenis = input("Jenis kendaraan (Motor/Mobil): ").capitalize()
+    jenis = input("Jenis kendaraan (Motor/Mobil): ").lower()
 
     token = generasi_token()
 
