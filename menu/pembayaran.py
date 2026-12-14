@@ -101,7 +101,7 @@ def menu():
                 input_token(True)
             else:
                 print("Input tidak valid")
-        elif pilih == "3":
+        elif pilih == "0":
             break
         else:
             print("Input tidak valid")
