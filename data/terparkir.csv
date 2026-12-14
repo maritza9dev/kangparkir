@@ -2,3 +2,4 @@ plat,jenis,waktu_masuk,waktu_keluar,biaya,token,status,area,slot
 D 1234 ABC,mobil,2026/12/14 00:56,2026/12/14 00:57,5000,BBBB,terbayar,,
 D 1234 ABC,mobil,2026/12/14 00:56,,,AAAA,belum_bayar,,
 T 3801 WKG,motor,2026/12/14 15:51,,,KJNU,belum_bayar,B,B1
+AB 3129 XP3,mobil,2026/12/14 16:38,,,2PTF,belum_bayar,C,C1

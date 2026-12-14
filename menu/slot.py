@@ -117,6 +117,9 @@ def hapus(kode_area):
     i = pilih_data(milik, "dihapus")
     if i is None:
         return
+    if not milik[i][2]:
+        print(f"Slot '{milik[i][1]}' masih terisi. Kosongkan dulu lewat Edit.")
+        return
     yakin = input(f"Hapus slot '{milik[i][1]}'? (y/n): ").strip().lower()
     if yakin == "y":
         data.remove(milik[i])
