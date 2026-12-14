@@ -18,8 +18,8 @@ def menu():
             reken.menu()
         elif pilih == "3":
             retra.menu()
-        # elif pilih == "4":
-            # pembayaran.menu()
+        elif pilih == "4":
+            pembayaran.menu()
         elif pilih == "0":
             break
         else:
