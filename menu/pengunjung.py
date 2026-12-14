@@ -1,7 +1,7 @@
 import menu.deteksiKendaraan as deken
 
 def kendaraan_masuk():
-    hasil = deken.deteksi_otomatis()
+    hasil = deken.otomatis()
     if hasil:
         print("\nSilakan parkir di slot yang ditentukan.")
         print("Simpan token untuk keluar.")

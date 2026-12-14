@@ -3,5 +3,6 @@ B,B2,True,lantai 1
 A,A1,True,lantai 2
 A,A2,True,lantai 2
 A,A3,True,lantai 2
-C,C1,False,lantai 2
+C,C1,True,lantai 2
 C,C2,True,lantai 2
+C,C3,True,lantai 2

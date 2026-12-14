@@ -1,93 +1,20 @@
-import os
-import random
 import pandas as pd
+import random
+import string
+import menu.alokasiSlot as alokasi_slot
 from datetime import datetime
-from konfigurasi import FILE_DUMMY_PLAT_KENDARAAN
-import menu.dataKendaraan as dk
-import menu.alokasiSlot as alokasi
-
-def tampil_form(k):
-    print("\n=== KENDARAAN TERDETEKSI ===")
-    print(f"Plat Nomor   : {k['plat']}")
-    print(f"Jenis        : {k['jenis']}")
-    print(f"Waktu Masuk  : {k['waktu_masuk']}")
-    print(f"Slot Parkir  : {k['slot']} (Area {k['area']})")
-    print(f"Lokasi       : {k['lokasi']}")
-    print(f"Token        : {k['token']}")
-
-def proses_masuk(plat, jenis):
-    # dipakai bersama oleh menu Pengunjung dan Operator
-    if dk.masih_parkir(plat):
-        print("Plat ini masih tercatat parkir. Silahkan proses di menu Pembayaran.")
-        return None
-    s = alokasi.cari_slot_kosong(jenis)
-    if s is None:
-        print(f"Maaf, slot parkir {jenis} penuh atau belum tersedia.")
-        return None
-
-    waktu = datetime.now().strftime(dk.FORMAT_WAKTU)
-    token = dk.token_unik()
-    dk.tambah(plat, jenis, waktu, token, s[0], s[1])
-    alokasi.ubah_status(s[0], s[1], False)  # slot jadi terisi
-    return {"plat": plat, "jenis": jenis, "waktu_masuk": waktu, "token": token,
-            "area": s[0], "slot": s[1], "lokasi": s[3]}
-
-def ambil_dari_dummy():
-    # ambil satu kendaraan acak dari data dummy yang belum parkir
-    if not os.path.exists(FILE_DUMMY_PLAT_KENDARAAN):
-        return None
-    dummy = pd.read_csv(FILE_DUMMY_PLAT_KENDARAAN, dtype=str, keep_default_na=False, usecols=["plat", "jenis"])
-    data = dk.baca()
-    sedang_parkir = set(data[data["status"] == "belum_bayar"]["plat"])
-    for _ in range(20):
-        baris = dummy.sample(1).iloc[0]
-        if baris["plat"] not in sedang_parkir:
-            return baris["plat"], baris["jenis"].lower()
-    return None
-
-def deteksi_otomatis():
-    # simulasi kamera: 70% plat terbaca dari data dummy, sisanya operator input manual
-    if random.random() < 0.7:
-        kendaraan = ambil_dari_dummy()
-        if kendaraan is None:
-            print("Data dummy kendaraan tidak tersedia.")
-            return None
-        print("\nMendeteksi plat...")
-        hasil = proses_masuk(kendaraan[0], kendaraan[1])
-    else:
-        print("\nPlat tidak terdeteksi.")
-        print("Mengarahkan operator untuk input manual...")
-        hasil = manual()
-    if hasil:
-        tampil_form(hasil)
-    return hasil
-
-def manual():
-    plat = input("Silahkan masukan plat nomor: ").strip().upper()
-    jenis = input("Jenis kendaraan (Motor/Mobil): ").strip().lower()
-
-    if plat == "":
-        print("Plat tidak boleh kosong.")
-    elif jenis not in ("mobil", "motor"):
-        print("Jenis tidak valid.")
-    elif input(f"Plat {plat} ({jenis}) sudah benar? (y/n): ").strip().lower() != "y":
-        print("Data tidak disimpan.")
-    else:
-        return proses_masuk(plat, jenis)
-    return None
+from konfigurasi import FILE_TRANSAKSI
 
 
-def otomatis():
-    while True:
-        if deteksi_otomatis() is None:
-            break
-        if input("\nEnter = kendaraan berikutnya, 0 = Berhenti: ") == "0":
-            break
+def tampil_form(plat, jenis, waktu, token, slot):
+    print("\n--- Input Kendaraan ---")
+    print("Plat nomor      :", plat)
+    print("Jenis kendaraan :", jenis)
+    print("Waktu masuk     :", waktu)
+    print(f"Slot Parkir     : {slot[1]} (Area {slot[0]})")
+    print("Lokasi          :", slot[3])
+    print("Token           :", token)
 
-def manual_operator():
-    hasil = manual()
-    if hasil:
-        tampil_form(hasil)
 
 def deteksi_awal():
     while True:
@@ -105,3 +32,88 @@ def deteksi_awal():
             break
         else:
             print("Input tidak valid")
+
+def simpan(plat, jenis, waktu, token, slot):
+    baru = pd.DataFrame([{"plat": plat,
+                          "jenis": jenis, 
+                          "waktu_masuk": waktu,
+                          "waktu_keluar": "",
+                          "biaya": "",
+                          "token": token, 
+                          "status": "belum_bayar",
+                          "area": slot[0],
+                          "slot": slot[1]}])
+    baru.to_csv(FILE_TRANSAKSI, mode="a", header=False, index=False)
+    print("Data tersimpan!")
+
+def cek_bayar_parkir(plat):
+    data = pd.read_csv(FILE_TRANSAKSI)
+    pencocokan = data[(data["plat"] == plat) & (data["status"] == "belum_bayar")]
+    return not pencocokan.empty
+
+def generasi_token():
+    calon_karakter = string.digits + string.ascii_uppercase
+    token = ''.join(random.choices(calon_karakter, k=4))
+    return token
+
+def generasi_plat():
+    wilayah = ''.join(random.choices(["A", "B", "D", "E", "F", "T", "Z", "AB", "AD"]))
+    nomor = ''.join(str(random.randrange(1000,6999,1)))
+    belakang = ''.join(random.choices(string.ascii_uppercase, k = 3))
+    plat = f"{wilayah} {nomor} {belakang}"
+    jenis = ''.join(random.choices(["mobil", "motor"]))
+    waktu = datetime.now().strftime("%Y/%m/%d %H:%M")
+
+    return {"plat": plat, "jenis": jenis, "waktu_masuk": waktu, "token": generasi_token()}
+
+def otomatis():
+    gagal_baca = random.random() < 0.7
+    while True:
+        if gagal_baca:
+            print("\nMendeteksi plat")
+            kendaraan = generasi_plat()
+            slot = alokasi_slot.cari_slot_kosong(kendaraan["jenis"])
+
+            if cek_bayar_parkir(kendaraan["plat"]):
+                print(f"Plat {kendaraan['plat']} berstatus belum bayar di sistem. Silahkan ubah statusnya di menu Pembayaran.")
+                break
+            elif slot is None:
+                print("Mohon maaf, parkiran penuh.")
+            else:
+                tampil_form(kendaraan["plat"], kendaraan["jenis"], kendaraan["waktu_masuk"], kendaraan["token"], slot)
+                simpan(kendaraan["plat"], kendaraan["jenis"], kendaraan["waktu_masuk"], kendaraan["token"], slot)
+
+            gagal_baca = random.random() < 0.7 # ulangi gacha gagal baca
+            
+            lanjut = input("\nEnter = kendaraan berikutnya, 0 = Berhenti: ")
+            if lanjut == "0":
+                break
+        else:
+            print("\nPlat tidak terdeteksi.")
+            print("Mengarahkan untuk input manual...")
+            manual()
+            break
+
+def manual():
+    plat = input("Silahkan masukan plat nomor: ").upper()
+    jenis = input("Jenis kendaraan (Motor/Mobil): ").lower()
+
+    if plat == "":
+        print("Plat tidak boleh kosong.")
+    elif jenis != "motor" and jenis != "mobil":
+        print("Jenis tidak valid.")
+    elif cek_bayar_parkir(plat):
+        print("Plat ini berstatus belum bayar di sistem. Silahkan ubah statusnya di menu Pembayaran.")
+    else:
+        slot = alokasi_slot.cari_slot_kosong(jenis)
+        if slot is None:
+            print("Mohon maaf, parkiran penuh.")
+            return
+        token = generasi_token()
+        waktu = datetime.now().strftime("%Y/%m/%d %H:%M")
+        tampil_form(plat, jenis, waktu, token, slot)
+        konfirmasi_simpan = input("Simpan? (y/n): ")
+        if konfirmasi_simpan == "y":
+            simpan(plat, jenis, waktu, token, slot)
+        else:
+            print("Data tidak disimpan.")
