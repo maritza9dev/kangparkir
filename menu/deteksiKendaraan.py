@@ -3,7 +3,7 @@ import random
 import string
 import menu.alokasiSlot as alokasi_slot
 from datetime import datetime
-from konfigurasi import FILE_KENDARAAN_TERPARKIR
+from konfigurasi import FILE_TRANSAKSI
 
 
 def tampil_form(plat, jenis, waktu, token, slot):
@@ -43,11 +43,11 @@ def simpan(plat, jenis, waktu, token, slot):
                           "status": "belum_bayar",
                           "area": slot[0],
                           "slot": slot[1]}])
-    baru.to_csv(FILE_KENDARAAN_TERPARKIR, mode="a", header=False, index=False)
+    baru.to_csv(FILE_TRANSAKSI, mode="a", header=False, index=False)
     print("Data tersimpan!")
 
 def cek_bayar_parkir(plat):
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
+    data = pd.read_csv(FILE_TRANSAKSI)
     pencocokan = data[(data["plat"] == plat) & (data["status"] == "belum_bayar")]
     return not pencocokan.empty
 

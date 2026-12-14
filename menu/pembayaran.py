@@ -1,6 +1,6 @@
 import pandas as pd
 from datetime import datetime
-from konfigurasi import FILE_TARIF_DENDA, FILE_KENDARAAN_TERPARKIR
+from konfigurasi import FILE_TARIF_DENDA, FILE_TRANSAKSI
 
 def tampil_form(plat, jenis, waktu_masuk, waktu_keluar, biaya, token):
     print("\n--- Input Kendaraan ---")
@@ -13,18 +13,18 @@ def tampil_form(plat, jenis, waktu_masuk, waktu_keluar, biaya, token):
     print("BIAYA           :", biaya)
 
 def simpan(token, waktu_keluar, biaya):
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
+    data = pd.read_csv(FILE_TRANSAKSI)
     kendaraan_terbayar = (data["token"] == token) & (data["status"] == "belum_bayar")
 
     data.loc[kendaraan_terbayar, "waktu_keluar"] = waktu_keluar
     data.loc[kendaraan_terbayar, "biaya"] = biaya
     data.loc[kendaraan_terbayar, "status"] = "terbayar"
     
-    data.to_csv(FILE_KENDARAAN_TERPARKIR, mode="w", header=True, index=False)
+    data.to_csv(FILE_TRANSAKSI, mode="w", header=True, index=False)
     print("Data tersimpan!")
 
 def cek_bayar_parkir(token, durasi, denda):
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
+    data = pd.read_csv(FILE_TRANSAKSI)
     data_tarif_denda = pd.read_csv(FILE_TARIF_DENDA, header=None, names=["jenis", "tarif", "batas", "denda"])
 
     cari_token = data.loc[(data["token"] == token) & (data["status"] == "belum_bayar")]
@@ -57,7 +57,7 @@ def input_token(denda):
             pembayaran(None, plat, denda)
 
 def pembayaran(token, plat, denda):
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
+    data = pd.read_csv(FILE_TRANSAKSI)
     if not denda:
         cari_token = data.loc[(data["token"] == token) & (data["status"] == "belum_bayar")]
 
