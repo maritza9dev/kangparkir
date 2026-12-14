@@ -1,9 +1,11 @@
-import os
-import pandas as pd
-from konfigurasi import FILE_KENDARAAN_TERPARKIR
+import menu.dataKendaraan as dk
 
 def menu():
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
-    print("\n--- Rekap Data Kendaraan ---")
-    print(data.to_string(index=False))
-    print("Jumlah kendaraan:", len(data))
+    data = dk.baca()
+    parkir = data[data["status"] == "belum_bayar"]
+    print("\n--- Rekap Data Kendaraan (sedang parkir) ---")
+    if parkir.empty:
+        print("Tidak ada kendaraan yang sedang parkir.")
+    else:
+        print(parkir[["plat", "jenis", "waktu_masuk", "area", "slot", "token"]].to_string(index=False))
+        print("Jumlah kendaraan:", len(parkir))
