@@ -3,12 +3,11 @@ import menu.slot as slot
 
 
 def cari_slot_kosong(jenis):
-    # linear search: area dengan jenis sama -> slot pertama yang masih kosong
     for kode_area, jenis_area, kapasitas in area.baca():
         if jenis_area == jenis:
             for s in slot.slot_area(slot.baca(), kode_area):
-                if s[2]:  # True = kosong
-                    return s  # [kode_area, kode_slot, kosong, deskripsi]
+                if s[2]:
+                    return s
     return None
 
 

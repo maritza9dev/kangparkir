@@ -4,7 +4,6 @@ from datetime import datetime, timedelta
 from konfigurasi import FILE_TRANSAKSI
 
 def konversi_tanggal(tanggal):
-    # Konversi input tanggal ke datetime.date
     if tanggal is None:
         return datetime.now().date()
     if isinstance(tanggal, datetime):
@@ -12,7 +11,6 @@ def konversi_tanggal(tanggal):
     if isinstance(tanggal, str):
         return pd.to_datetime(tanggal).date()
     return tanggal
-
 
 def laporan_harian(tanggal=None):
     if not os.path.exists(FILE_TRANSAKSI):
@@ -23,7 +21,7 @@ def laporan_harian(tanggal=None):
         return 0, 0.0, 0, 0.0, 0.0
 
     target_tanggal = konversi_tanggal(tanggal)
-    waktu_keluar = pd.to_datetime(data["waktu_keluar"], errors="coerce") # agar kalau kosong jadi NaT
+    waktu_keluar = pd.to_datetime(data["waktu_keluar"], errors="coerce")
     status = data["status"]
 
     tanggal_terpilih = data[(status == "terbayar") & (waktu_keluar.dt.date == target_tanggal)].copy()
@@ -79,7 +77,6 @@ def laporan_perminggu():
             break
         else:
             print("Pilih antara y atau n")
-
 
 def pilih_tanggal():
     tahun = int(input("Masukkan tahun: "))

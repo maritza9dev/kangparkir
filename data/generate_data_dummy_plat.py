@@ -1,7 +1,3 @@
-# Generate data plat dummy dengan range setahun
-# Kodenya memang acak-acakan (60% abdul 40% ai) tapi tujuannya hanya mempermudah pembuatan data dummy
-# TODO: tambah waktu_keluar sama biaya kalau pembayaran udah beres
-
 from datetime import datetime, timedelta
 import random
 import string
@@ -11,7 +7,7 @@ sekarang = datetime.now().astimezone()
 awal_tahun = sekarang.replace(year=sekarang.year - 1)
 detik_setahun = int((sekarang - awal_tahun).total_seconds())
 calon_karakter_token = string.digits + string.ascii_uppercase
-wilayah = ["A", "B", "D", "E", "F", "T", "Z", "AB", "AD"] # disini aku cuma pake kode wilayah Banten, Jabodetabek, Jawa Barat, Yogyakarta, Solo
+wilayah = ["A", "B", "D", "E", "F", "T", "Z", "AB", "AD"] 
 
 
 df = pd.DataFrame({

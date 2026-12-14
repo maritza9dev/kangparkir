@@ -83,7 +83,7 @@ def otomatis():
                 tampil_form(kendaraan["plat"], kendaraan["jenis"], kendaraan["waktu_masuk"], kendaraan["token"], slot)
                 simpan(kendaraan["plat"], kendaraan["jenis"], kendaraan["waktu_masuk"], kendaraan["token"], slot)
 
-            gagal_baca = random.random() < 0.7 # ulangi gacha gagal baca
+            gagal_baca = random.random() < 0.7 
             
             lanjut = input("\nEnter = kendaraan berikutnya, 0 = Berhenti: ")
             if lanjut == "0":

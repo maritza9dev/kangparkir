@@ -77,10 +77,10 @@ def pembayaran(token, plat, denda):
         jenis, waktu_masuk, token = cari_plat[["jenis", "waktu_masuk", "token"]].iloc[0]
 
     waktu_keluar_internal = datetime.now()
-    waktu_keluar = waktu_keluar_internal.strftime("%Y/%m/%d %H:%M") # ada pembeda karena waktu_keluar_internal akan dipakai untuk perhitungan
-    waktu_masuk_internal = datetime.strptime(waktu_masuk, "%Y/%m/%d %H:%M") # dikonversi kembali untuk perhitungan
+    waktu_keluar = waktu_keluar_internal.strftime("%Y/%m/%d %H:%M") 
+    waktu_masuk_internal = datetime.strptime(waktu_masuk, "%Y/%m/%d %H:%M") 
 
-    durasi = waktu_keluar_internal.timestamp() - waktu_masuk_internal.timestamp() # dijadikan detik agar mudah penghitungannya
+    durasi = waktu_keluar_internal.timestamp() - waktu_masuk_internal.timestamp() 
 
     biaya = cek_bayar_parkir(token, durasi, denda)
 

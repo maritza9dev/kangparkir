@@ -73,7 +73,7 @@ def larang_modifikasi(pengguna):
     for baris in data:
         if baris[2] == "regulator":
             jumlah_regulator += 1
-    return pengguna[2] == "regulator" and jumlah_regulator <= 1 # akan menghasilkan boolean
+    return pengguna[2] == "regulator" and jumlah_regulator <= 1 
 
 def edit():
     data = baca()
