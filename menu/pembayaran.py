@@ -32,7 +32,8 @@ def cek_bayar_parkir(token, durasi, denda):
 
     tarif, batas, harga_denda = tarif_denda_kendaraan.iloc[0]
 
-    biaya_asli = int(durasi / 3600) * tarif
+    tambah_per_jam = max(0, int(durasi // 3600))
+    biaya_asli = tarif + (tambah_per_jam * tarif)
     biaya = min(biaya_asli, batas)
 
     if denda:
