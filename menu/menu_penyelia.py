@@ -1,6 +1,6 @@
 import pandas as pd
 from datetime import datetime, timedelta
-#from konfigurasi import FILE_KENDARAAN_TERPARKIR
+#from konfigurasi import FILE_TRANSAKSI
 
 def rekap_minggu_ini():
     pass

@@ -1,9 +1,9 @@
 import os
 import pandas as pd
-from konfigurasi import FILE_KENDARAAN_TERPARKIR
+from konfigurasi import FILE_TRANSAKSI
 
 def menu():
-    data = pd.read_csv(FILE_KENDARAAN_TERPARKIR)
+    data = pd.read_csv(FILE_TRANSAKSI)
     print("\n--- Rekap Data Kendaraan ---")
     print(data.to_string(index=False))
     print("Jumlah kendaraan:", len(data))
