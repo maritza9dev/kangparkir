@@ -10,12 +10,12 @@ FILE_SLOT = os.path.join(DATA_DIR, "slot.txt")
 FILE_TARIF_DENDA = os.path.join(DATA_DIR, "tarif_denda.txt")
 FILE_OUTPUT = os.path.join(DATA_DIR, "dummy_transaksi.csv")
 
-JUMLAH_DATA = 10000
+JUMLAH_DATA = 200
 PELUANG_DENDA = 0.05
 
 sekarang = datetime.now().astimezone()
-awal_tahun = sekarang.replace(year=sekarang.year - 1)
-detik_setahun = int((sekarang - awal_tahun).total_seconds())
+enam_bulan_lalu = sekarang - timedelta(days=182)
+detik_enam_bulan = int((sekarang - enam_bulan_lalu).total_seconds())
 calon_karakter_token = string.digits + string.ascii_uppercase
 wilayah = ["A", "B", "D", "E", "F", "T", "Z", "AB", "AD"]
 
@@ -68,7 +68,9 @@ for _ in range(JUMLAH_DATA):
     )
     jenis = random.choice(daftar_jenis)
 
-    waktu_masuk_dt = sekarang - timedelta(seconds=random.randrange(detik_setahun + 1))
+    waktu_masuk_dt = sekarang - timedelta(
+        seconds=random.randrange(detik_enam_bulan + 1)
+    )
     # Durasi parkir antara 1 menit hingga 12 jam
     durasi_detik = random.randint(60, 12 * 3600)
     waktu_keluar_dt = waktu_masuk_dt + timedelta(seconds=durasi_detik)
